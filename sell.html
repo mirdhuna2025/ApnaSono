@@ -101,7 +101,7 @@ body{margin:0;font-family:system-ui;background:var(--bg)}
 .item-price { color: var(--danger); font-weight: 700; float: right; }
 .item-location { color: #555; font-size: 14px; }
 
-.btn-call, .btn-whatsapp {
+.btn-call {
   display: inline-block;
   text-decoration: none;
   padding: 6px 10px;
@@ -111,7 +111,15 @@ body{margin:0;font-family:system-ui;background:var(--bg)}
 }
 .btn-call { background: var(--primary); color: #fff; }
 .btn-whatsapp { background: #25D366; color: #fff; }
-
+.btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  padding: 0;
+  border: none;
+  cursor: pointer;
+}
 /* Slider */
 .slider{position:relative; cursor:pointer;}
 .slider img{
@@ -410,12 +418,19 @@ function renderListings() {
     callBtn.className = 'btn btn-call';
     callBtn.textContent = '📞';
     
-    const waBtn = document.createElement('a');
-    waBtn.href = `https://wa.me/91  ${item.mobile}`;
-    waBtn.className = 'btn btn-whatsapp';
-    waBtn.textContent = '💬 WhatsApp';
-    waBtn.target = '_blank';
-    waBtn.rel = 'noopener noreferrer';
+   const waBtn = document.createElement('a');
+waBtn.href = `https://wa.me/91${item.mobile}`;
+waBtn.className = 'btn-whatsapp';
+waBtn.target = '_blank';
+waBtn.rel = 'noopener noreferrer';
+
+const waImg = document.createElement('img');
+waImg.src = 'https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg';
+waImg.alt = 'WhatsApp';
+waImg.style.width = '35px';
+waImg.style.height = '35px';
+
+waBtn.appendChild(waImg);
     
     info.appendChild(title);
     info.appendChild(price);
