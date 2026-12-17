@@ -102,12 +102,13 @@ body{margin:0;font-family:system-ui;background:var(--bg)}
 .item-location { color: #555; font-size: 14px; }
 
 .btn-call {
-  display: inline-block;
-  text-decoration: none;
-  padding: 6px 10px;
-  border-radius: 8px;
-  font-weight: 500;
-  margin-right: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  padding: 0;
+  border: none;
+  cursor: pointer;
 }
 .btn-call { background: var(--primary); color: #fff; }
 .btn-whatsapp { background: #25D366; color: #fff; }
@@ -247,9 +248,6 @@ body{margin:0;font-family:system-ui;background:var(--bg)}
   </script>
   <script src="https://www.highperformanceformat.com/cbe6058f5f45274622f5fdeb5dd20c29/invoke.js  "></script>
 </div>
-
-
-
   
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js  "></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js  "></script>
@@ -413,10 +411,16 @@ function renderListings() {
     location.className = 'item-location';
     location.textContent = '📍 ' + item.location;
     
-    const callBtn = document.createElement('a');
-    callBtn.href = `tel:${item.mobile}`;
-    callBtn.className = 'btn btn-call';
-    callBtn.textContent = '📞';
+const callBtn = document.createElement('a');
+callBtn.href = `tel:${item.mobile}`;
+callBtn.className = 'btn-call';
+
+const callImg = document.createElement('img');
+callImg.src = 'https://cdn-icons-png.flaticon.com/512/724/724664.png';
+callImg.alt = 'Call';
+callImg.style.width = '30px';
+callImg.style.height = '30px';
+callBtn.appendChild(callImg);
     
    const waBtn = document.createElement('a');
 waBtn.href = `https://wa.me/91${item.mobile}`;
