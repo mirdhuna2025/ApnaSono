@@ -19,7 +19,25 @@ header {
   z-index: 1000;
   padding: 1px 0;
 }
-.header-container {
+.distance-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 8px;
+    padding: 8px 18px;
+    background: #0877c9;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.distance-btn:hover {
+    background: #005a9e;
+}
+  .header-container {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -411,7 +429,23 @@ function renderListings() {
     const location = document.createElement('div');
     location.className = 'item-location';
     location.textContent = '📍 ' + item.location;
-    const digipinText = document.createElement('div');
+   const distanceButton = document.createElement('a');
+distanceButton.className = 'distance-btn';
+distanceButton.textContent = '📍 Distance';
+
+if (item.digipin) {
+    distanceButton.href = getGoogleMapsDirectionsUrl(item.digipin);
+    distanceButton.target = '_blank';
+    distanceButton.rel = 'noopener noreferrer';
+} else {
+    distanceButton.href = '#';
+    distanceButton.addEventListener('click', function(event) {
+        event.preventDefault();
+        alert('Distance is not available for this listing.');
+    });
+}
+
+info.appendChild(distanceButton);
     digipinText.className = 'item-location';
     if (item.digipin) {
       const digipinLink = document.createElement('a');
