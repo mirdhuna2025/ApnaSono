@@ -101,7 +101,15 @@ body{margin:0;font-family:system-ui;background:var(--bg)}
 .item-price { color: var(--danger); font-weight: 700; float: right; }
 .item-location { color: #555; font-size: 14px; }
 
-.btn-whatsapp , .btn-call {
+.contact-buttons {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 15px;
+  margin-top: 8px;
+}
+
+.btn-whatsapp, .btn-call {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -430,8 +438,13 @@ waBtn.appendChild(waImg);
     info.appendChild(title);
     info.appendChild(price);
     info.appendChild(location);
-    info.appendChild(callBtn);
-    info.appendChild(waBtn);
+   const contactButtons = document.createElement('div');
+contactButtons.className = 'contact-buttons';
+
+contactButtons.appendChild(callBtn);
+contactButtons.appendChild(waBtn);
+
+info.appendChild(contactButtons);
     
     card.appendChild(slider);
     card.appendChild(info);
